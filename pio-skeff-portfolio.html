@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pio Skeff — Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #090909;
+    --bg2: #111111;
+    --white: #f5f0eb;
+    --muted: #666666;
+    --accent: #c8b89a;
+    --border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--white);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid rgba(245,240,235,0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.15s ease-out, width 0.25s, height 0.25s;
+  }
+  body:hover .cursor { opacity: 1; }
+  a:hover ~ .cursor, button:hover ~ .cursor { width: 14px; height: 14px; background: var(--accent); }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 48px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.1s forwards;
+  }
+
+  .nav-cta {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+    border: 1px solid rgba(245,240,235,0.3);
+    padding: 10px 24px;
+    transition: background 0.3s, border-color 0.3s, color 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .nav-cta:hover {
+    background: var(--white);
+    color: var(--bg);
+    border-color: var(--white);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 90px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 48px 60px 48px;
+  }
+
+  .hero-greeting {
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 5.5vw, 86px);
+    font-weight: 300;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.45s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  /* Stats grid */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s forwards;
+  }
+  .stat {
+    padding: 16px 18px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat:nth-child(3), .stat:nth-child(6), .stat:nth-child(7) { border-right: none; }
+  .stat:nth-child(5), .stat:nth-child(6), .stat:nth-child(7) { border-bottom: none; }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .stat-value {
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+  .stat-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--white);
+    text-decoration: none;
+    padding: 14px 36px;
+    align-self: flex-start;
+    transition: background 0.3s, color 0.3s;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.75s forwards;
+  }
+  .hero-btn:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  /* PHOTO PLACEHOLDER STYLING */
+  .photo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--bg2);
+    border-left: 1px solid var(--border);
+  }
+  .photo-placeholder .ph-icon {
+    width: 56px; height: 56px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .photo-placeholder .ph-text {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.7;
+  }
+  .photo-placeholder .ph-instruction {
+    font-size: 12px;
+    color: rgba(200,184,154,0.7);
+    text-align: center;
+    max-width: 220px;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    opacity: 0;
+    animation: fadeIn 1.2s 0.5s forwards;
+  }
+
+  /* BRANDS MARQUEE */
+  .brands-section {
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--bg);
+  }
+
+  .brands-label {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .marquee-wrap { overflow: hidden; }
+  .marquee-track {
+    display: flex;
+    gap: 72px;
+    align-items: center;
+    width: max-content;
+    animation: marquee 18s linear infinite;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+
+  .brand-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    opacity: 0.55;
+    transition: opacity 0.3s;
+    flex-shrink: 0;
+  }
+  .brand-item:hover { opacity: 1; }
+
+  .brand-logo-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--white);
+    white-space: nowrap;
+  }
+  .brand-logo-text.elite { font-size: 15px; letter-spacing: 0.22em; }
+  .brand-logo-text.laibon { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 300; letter-spacing: 0.28em; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PORTFOLIO */
+  .portfolio-section {
+    padding: 100px 48px;
+  }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 48px;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .portfolio-item {
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+  .portfolio-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(9,9,9,0);
+    transition: background 0.4s;
+  }
+  .portfolio-item:hover::after {
+    background: rgba(9,9,9,0.25);
+  }
+
+  .portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1);
+    transition: transform 0.6s ease;
+  }
+  .portfolio-item:hover img { transform: scale(1.04); }
+
+  .p-span2 { grid-column: span 2; }
+  .p-span2-tall { grid-column: span 2; aspect-ratio: 3/4; }
+  .p-portrait { aspect-ratio: 2/3; }
+  .p-square { aspect-ratio: 1/1; }
+
+  /* Photo placeholder for portfolio */
+  .portfolio-ph {
+    width: 100%;
+    height: 100%;
+    min-height: 280px;
+    background: #141414;
+    border: 1px dashed rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+  }
+  .portfolio-ph .ph-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.1);
+    line-height: 1;
+  }
+  .portfolio-ph .ph-hint {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.8;
+  }
+  .portfolio-ph .ph-size {
+    font-size: 10px;
+    color: rgba(200,184,154,0.5);
+    margin-top: 4px;
+  }
+
+  /* Quote block */
+  .quote-block {
+    grid-column: span 2;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 40px;
+  }
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    color: var(--accent);
+    line-height: 0.6;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .quote-source {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* CTA SECTION */
+  .cta-section {
+    padding: 120px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .cta-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 48px;
+    letter-spacing: -0.01em;
+  }
+  .cta-heading em { font-style: italic; }
+
+  .cta-divider {
+    width: 1px;
+    height: 60px;
+    background: var(--border);
+    margin-bottom: 40px;
+  }
+
+  .cta-email {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(200,184,154,0.3);
+    padding-bottom: 4px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .cta-email:hover {
+    color: var(--white);
+    border-color: var(--white);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 28px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .footer-copy {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-social:hover { color: var(--white); }
+
+  .footer-social svg {
+    width: 16px; height: 16px;
+    fill: currentColor;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .hero { grid-template-columns: 1fr; min-height: unset; }
+    .hero-left { padding: 40px 24px; }
+    .hero-right { min-height: 70vw; }
+    .portfolio-section { padding: 60px 24px; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .p-span2-tall { grid-column: span 2; }
+    .quote-block { grid-column: span 2; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-name { font-size: 42px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2), .stat:nth-child(4), .stat:nth-child(6) { border-right: none; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
+    .quote-block { padding: 32px 24px; }
+    .cta-heading { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Pio Skeff</a>
+  <a href="#cta" class="nav-cta">Book Me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-greeting">Model — Nairobi, Kenya</p>
+    <h1 class="hero-name">Hi, my name is<br><em>Pio Skeff</em></h1>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Height</div>
+        <div class="stat-value">5'9"</div>
+        <div class="stat-sub">175 cm</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Waist</div>
+        <div class="stat-value">31"</div>
+        <div class="stat-sub">79 cm</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Hips</div>
+        <div class="stat-value">34"</div>
+        <div class="stat-sub">86 cm</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Shoes</div>
+        <div class="stat-value">EU 42</div>
+        <div class="stat-sub">US 9</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Eyes</div>
+        <div class="stat-value">Brown</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Hair</div>
+        <!-- UPDATE: replace "—" with your hair colour -->
+        <div class="stat-value" id="hair-color"> <span style="font-size:11px; color:var(--accent);">Black</span></div>
+      </div>
+    </div>
+
+    <a href="#cta" class="hero-btn">Book Me</a>
+  </div>
+
+  <div class="hero-right">
+    <!--
+      =============================================
+      HERO PORTRAIT — HOW TO ADD YOUR PHOTO:
+      1. Delete the <div class="photo-placeholder">...</div> block below
+      2. Uncomment the <img> tag
+      3. Place your photo file in the same folder as this HTML
+      4. Update the src to match your filename
+      BEST PHOTO: A high-contrast cutout portrait,
+      ideally shot against a dark/black background.
+      Vertical orientation (portrait). Showing full
+      body or from waist up. Sharp, editorial feel.
+      =============================================
+    -->
+      <!--
+    <div class="photo-placeholder">
+      <div class="ph-icon">📸</div>
+      <div class="ph-text">Your Hero Portrait<br>Goes Here</div>
+      <div class="ph-instruction">Replace this with your cutout photo. Ideal: dark background, full body or waist-up, sharp editorial shot.</div>
+    </div> -->
+    <img src="C:\Users\Pio Skeff\Desktop\Portfolio Website\Untitled.png" alt="Pio Skeff" class="hero-img">
+  </div>
+</section>
+
+<!-- BRANDS MARQUEE -->
+<section class="brands-section">
+  <p class="brands-label">Featured by</p>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <!-- Set 1 -->
+      <div class="brand-item">
+        <span class="brand-logo-text">Nokras Hotels</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text elite">Elite Vision Models</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text laibon">Laibon Gardens</span>
+      </div>
+      <!-- Set 2 (duplicate for seamless loop) -->
+      <div class="brand-item">
+        <span class="brand-logo-text">Nokras Hotels</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text elite">Elite Vision Models</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text laibon">Laibon Gardens</span>
+      </div>
+      <!-- Set 3 -->
+      <div class="brand-item">
+        <span class="brand-logo-text">Nokras Hotels</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text elite">Elite Vision Models</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text laibon">Laibon Gardens</span>
+      </div>
+      <!-- Set 4 -->
+      <div class="brand-item">
+        <span class="brand-logo-text">Nokras Hotels</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text elite">Elite Vision Models</span>
+      </div>
+      <div class="brand-item">
+        <span class="brand-logo-text laibon">Laibon Gardens</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="portfolio-section">
+  <p class="section-heading reveal">Portfolio</p>
+
+  <div class="portfolio-grid">
+
+    <!-- Photo 1 — spans 2 cols, tall portrait -->
+    <div class="portfolio-item p-span2-tall reveal">
+      <!--
+        PHOTO 1 — INSTRUCTIONS:
+        Delete the <div class="portfolio-ph"> block
+        Uncomment the <img> tag below
+        Best: Full-body editorial shot, vertical, any fashion/brand campaign look
+        Ideal size: ~800x1066px or larger, 2:3 ratio
+      -->
+      <div class="portfolio-ph">
+        <div class="ph-num">01</div>
+        <div class="ph-hint">Full body shot<br>Fashion / editorial</div>
+        <div class="ph-size">2:3 ratio recommended</div>
+      </div>
+      <!-- <img src="photo-01.jpg" alt="Pio Skeff"> -->
+    </div>
+
+    <!-- Photo 2 — spans 2 cols, tall portrait -->
+    <div class="portfolio-item p-span2-tall reveal" style="transition-delay:0.1s">
+      <!--
+        PHOTO 2 — INSTRUCTIONS:
+        Best: A different look/outfit from Photo 1.
+        Could be a brand campaign shot, outdoor, editorial close-up.
+        Ideal size: ~800x1066px, 2:3 ratio
+      -->
+      <div class="portfolio-ph">
+        <div class="ph-num">02</div>
+        <div class="ph-hint">Campaign shot<br>Brand collaboration</div>
+        <div class="ph-size">2:3 ratio recommended</div>
+      </div>
+      <!-- <img src="photo-02.jpg" alt="Pio Skeff"> -->
+    </div>
+
+    <!-- Quote block — spans 2 cols -->
+    <div class="quote-block reveal" style="transition-delay:0.05s">
+      <div class="quote-mark">"</div>
+      <p class="quote-text">What is the most resilient parasite? Bacteria? A virus? An idea. Resilient... highly contagious. Once an idea has taken hold of the brain it's almost impossible to eradicate.</p>
+      <span class="quote-source">— Inception</span>
+    </div>
+
+    <!-- Photo 3 -->
+    <div class="portfolio-item p-portrait reveal" style="transition-delay:0.1s">
+      <!--
+        PHOTO 3 — INSTRUCTIONS:
+        Best: Portrait / head shot or half-body. More intimate, close-range shot.
+        Ideal size: ~600x900px, 2:3 ratio
+      -->
+      <div class="portfolio-ph">
+        <div class="ph-num">03</div>
+        <div class="ph-hint">Portrait / close-up</div>
+        <div class="ph-size">2:3 ratio</div>
+      </div>
+      <!-- <img src="photo-03.jpg" alt="Pio Skeff"> -->
+    </div>
+
+    <!-- Photo 4 -->
+    <div class="portfolio-item p-portrait reveal" style="transition-delay:0.15s">
+      <!--
+        PHOTO 4 — INSTRUCTIONS:
+        Best: Lifestyle or editorial street shot. Show personality.
+        Ideal size: ~600x900px
+      -->
+      <div class="portfolio-ph">
+        <div class="ph-num">04</div>
+        <div class="ph-hint">Lifestyle / street</div>
+        <div class="ph-size">2:3 ratio</div>
+      </div>
+      <!-- <img src="photo-04.jpg" alt="Pio Skeff"> -->
+    </div>
+
+    <!-- Photo 5 -->
+    <div class="portfolio-item p-portrait reveal" style="transition-delay:0.2s">
+      <!--
+        PHOTO 5 — INSTRUCTIONS:
+        Best: Formal wear or different styling direction from previous shots.
+        Ideal size: ~600x900px
+      -->
+      <div class="portfolio-ph">
+        <div class="ph-num">05</div>
+        <div class="ph-hint">Formal / styled look</div>
+        <div class="ph-size">2:3 ratio</div>
+      </div>
+      <!-- <img src="photo-05.jpg" alt="Pio Skeff"> -->
+    </div>
+
+    <!-- Photo 6 -->
+    <div class="portfolio-item p-portrait reveal" style="transition-delay:0.25s">
+      <!--
+        PHOTO 6 — INSTRUCTIONS:
+        Best: Any look not yet represented — sportswear, casual, or motion shot.
+        Ideal size: ~600x900px
+      -->
+      <div class="portfolio-ph">
+        <div class="ph-num">06</div>
+        <div class="ph-hint">Casual / sportswear</div>
+        <div class="ph-size">2:3 ratio</div>
+      </div>
+      <!-- <img src="photo-06.jpg" alt="Pio Skeff"> -->
+    </div>
+
+  </div>
+</section>
+
+<!-- BOOK ME CTA -->
+<section class="cta-section" id="cta">
+  <p class="cta-eyebrow reveal">Available for bookings</p>
+  <h2 class="cta-heading reveal">Book me<br><em>now</em></h2>
+  <div class="cta-divider reveal"></div>
+  <p style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:var(--muted); margin-bottom:20px;" class="reveal">Booking enquiries to</p>
+  <a href="mailto:skeffopara@gmail.com" class="cta-email reveal">skeffopara@gmail.com</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Pio Skeff</span>
+  <span class="footer-copy">© 2025 Pio Skeff. All rights reserved.</span>
+  <div class="footer-right">
+    <a href="https://instagram.com/dark_savannah" target="_blank" class="footer-social" rel="noopener">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+      </svg>
+      @dark_savannah
+    </a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Expand cursor on interactive elements
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      cursor.style.background = 'var(--accent)';
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '8px';
+      cursor.style.height = '8px';
+      cursor.style.background = 'var(--white)';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

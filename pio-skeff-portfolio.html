@@ -238,9 +238,10 @@
   .hero-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    object-position: top center;
+    object-fit: contain;
+    object-position: center center;
     display: block;
+    background: var(--bg2);
     opacity: 0;
     animation: fadeIn 1.2s 0.5s forwards;
   }
@@ -342,16 +343,34 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
     display: block;
+    background: #111111;
     transform: scale(1);
     transition: transform 0.6s ease;
   }
-  .portfolio-item:hover img { transform: scale(1.04); }
+  .portfolio-item img.img-contain {
+    object-fit: contain;
+    object-position: center center;
+  }
+  .portfolio-item:hover img { transform: scale(1.02); }
 
   .p-span2 { grid-column: span 2; }
   .p-span2-tall { grid-column: span 2; aspect-ratio: 3/4; }
+  .p-feature-left { grid-column: span 2; aspect-ratio: 4/5; }
+  .p-feature-right { grid-column: span 2; aspect-ratio: 2/3; }
   .p-portrait { aspect-ratio: 2/3; }
   .p-square { aspect-ratio: 1/1; }
+
+  .img-two {
+    object-fit: cover !important;
+    object-position: center 22%;
+  }
+
+  .img-five {
+    object-fit: cover !important;
+    object-position: center 10%;
+  }
 
   /* Photo placeholder for portfolio */
   .portfolio-ph {
@@ -641,7 +660,7 @@
       <div class="ph-text">Your Hero Portrait<br>Goes Here</div>
       <div class="ph-instruction">Replace this with your cutout photo. Ideal: dark background, full body or waist-up, sharp editorial shot.</div>
     </div> -->
-    <img src="C:\Users\Pio Skeff\Desktop\Portfolio Website\Untitled.png" alt="Pio Skeff" class="hero-img">
+    <img src="Zero.jpeg" alt="Pio Skeff hero portrait" class="hero-img">
   </div>
 </section>
 
@@ -701,7 +720,7 @@
   <div class="portfolio-grid">
 
     <!-- Photo 1 — spans 2 cols, tall portrait -->
-    <div class="portfolio-item p-span2-tall reveal">
+    <div class="portfolio-item p-feature-left reveal">
       <!--
         PHOTO 1 — INSTRUCTIONS:
         Delete the <div class="portfolio-ph"> block
@@ -709,28 +728,18 @@
         Best: Full-body editorial shot, vertical, any fashion/brand campaign look
         Ideal size: ~800x1066px or larger, 2:3 ratio
       -->
-      <div class="portfolio-ph">
-        <div class="ph-num">01</div>
-        <div class="ph-hint">Full body shot<br>Fashion / editorial</div>
-        <div class="ph-size">2:3 ratio recommended</div>
-      </div>
-      <!-- <img src="photo-01.jpg" alt="Pio Skeff"> -->
+      <img src="One.jpeg" alt="Pio Skeff portfolio look one">
     </div>
 
     <!-- Photo 2 — spans 2 cols, tall portrait -->
-    <div class="portfolio-item p-span2-tall reveal" style="transition-delay:0.1s">
+    <div class="portfolio-item p-feature-right reveal" style="transition-delay:0.1s">
       <!--
         PHOTO 2 — INSTRUCTIONS:
         Best: A different look/outfit from Photo 1.
         Could be a brand campaign shot, outdoor, editorial close-up.
         Ideal size: ~800x1066px, 2:3 ratio
       -->
-      <div class="portfolio-ph">
-        <div class="ph-num">02</div>
-        <div class="ph-hint">Campaign shot<br>Brand collaboration</div>
-        <div class="ph-size">2:3 ratio recommended</div>
-      </div>
-      <!-- <img src="photo-02.jpg" alt="Pio Skeff"> -->
+      <img src="Two.jpeg" alt="Pio Skeff portfolio look two" class="img-two">
     </div>
 
     <!-- Quote block — spans 2 cols -->
@@ -747,12 +756,7 @@
         Best: Portrait / head shot or half-body. More intimate, close-range shot.
         Ideal size: ~600x900px, 2:3 ratio
       -->
-      <div class="portfolio-ph">
-        <div class="ph-num">03</div>
-        <div class="ph-hint">Portrait / close-up</div>
-        <div class="ph-size">2:3 ratio</div>
-      </div>
-      <!-- <img src="photo-03.jpg" alt="Pio Skeff"> -->
+      <img src="three.jpeg" alt="Pio Skeff portfolio look three">
     </div>
 
     <!-- Photo 4 -->
@@ -762,12 +766,7 @@
         Best: Lifestyle or editorial street shot. Show personality.
         Ideal size: ~600x900px
       -->
-      <div class="portfolio-ph">
-        <div class="ph-num">04</div>
-        <div class="ph-hint">Lifestyle / street</div>
-        <div class="ph-size">2:3 ratio</div>
-      </div>
-      <!-- <img src="photo-04.jpg" alt="Pio Skeff"> -->
+      <img src="four.jpeg" alt="Pio Skeff portfolio look four">
     </div>
 
     <!-- Photo 5 -->
@@ -777,12 +776,7 @@
         Best: Formal wear or different styling direction from previous shots.
         Ideal size: ~600x900px
       -->
-      <div class="portfolio-ph">
-        <div class="ph-num">05</div>
-        <div class="ph-hint">Formal / styled look</div>
-        <div class="ph-size">2:3 ratio</div>
-      </div>
-      <!-- <img src="photo-05.jpg" alt="Pio Skeff"> -->
+      <img src="Five.jpeg" alt="Pio Skeff portfolio look five" class="img-five">
     </div>
 
     <!-- Photo 6 -->
@@ -792,12 +786,7 @@
         Best: Any look not yet represented — sportswear, casual, or motion shot.
         Ideal size: ~600x900px
       -->
-      <div class="portfolio-ph">
-        <div class="ph-num">06</div>
-        <div class="ph-hint">Casual / sportswear</div>
-        <div class="ph-size">2:3 ratio</div>
-      </div>
-      <!-- <img src="photo-06.jpg" alt="Pio Skeff"> -->
+      <img src="Six.jpeg" alt="Pio Skeff portfolio look six">
     </div>
 
   </div>
